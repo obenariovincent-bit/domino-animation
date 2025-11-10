@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domino Animation</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      height: 100vh;
+      background: linear-gradient(to bottom, #b3e5fc, #ffffff);
+      overflow: hidden;
+    }
+
+    .scene {
+      display: flex;
+      gap: 10px;
+    }
+
+    .domino {
+      width: 20px;
+      height: 80px;
+      background-color: #ff7043;
+      border-radius: 4px;
+      transform-origin: bottom center;
+      animation: fall 1s ease forwards;
+      animation-play-state: paused;
+    }
+
+    @keyframes fall {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="domino"></div>
+    <div class="domino"></div>
+    <div class="domino"></div>
+    <div class="domino"></div>
+    <div class="domino"></div>
+    <div class="domino"></div>
+    <div class="domino"></div>
+    <div class="domino"></div>
+  </div>
+
+  <script>
+    const dominos = document.querySelectorAll('.domino');
+
+    dominos.forEach((domino, index) => {
+      setTimeout(() => {
+        domino.style.animationPlayState = 'running';
+      }, index * 300); // delays each domino for a chain reaction
+    });
+  </script>
+</body>
+</html>
